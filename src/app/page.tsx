@@ -877,9 +877,9 @@ export default function ElandalusiaSimulator() {
               </div>
             ) : (
               <div className="mt-4 space-y-2.5">
-                {leaderboard.map((entry) => (
+                {leaderboard.map((entry: any) => (
                   <div
-                    key={entry.user_id}
+                    key={entry.user_id || entry.id || entry.rank}
                     className="flex items-center justify-between gap-3 rounded-2xl bg-zinc-950/90 border border-zinc-800/80 px-4 py-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -901,7 +901,8 @@ export default function ElandalusiaSimulator() {
                           {entry.display_name}
                         </div>
                         <div className="text-[11px] font-mono text-zinc-500">
-                          ACC {entry.best_accuracy}% • {entry.sessions_completed} RACE
+                          ACC {entry.best_accuracy ?? entry.accuracy ?? entry.avg_accuracy ?? 0}% •{' '}
+                          {entry.sessions_completed ?? entry.total_sessions ?? entry.races_completed ?? 1} RACE
                         </div>
                       </div>
                     </div>
@@ -909,7 +910,7 @@ export default function ElandalusiaSimulator() {
                     <div className="text-right shrink-0">
                       <div className="font-mono text-sm font-black text-red-400 flex items-center gap-1 justify-end">
                         {entry.rank === 1 && <Award className="w-3.5 h-3.5 text-amber-400" />}
-                        {entry.best_score}
+                        {entry.best_score ?? entry.high_score ?? entry.total_score ?? 0}
                       </div>
                       <div className="text-[10px] font-mono text-zinc-500">PTS</div>
                     </div>
