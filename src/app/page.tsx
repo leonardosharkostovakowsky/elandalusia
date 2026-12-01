@@ -232,6 +232,9 @@ export default function ElandalusiaSimulator() {
     const currentQ = questions[currentIndex];
     if (!currentQ) return;
 
+    const chosenOpt = currentQ.options.find((o) => o.id === optionId) as any;
+    const answerToSubmit = chosenOpt?.origin_id || optionId;
+
     setSelectedOption(optionId);
     setSubmittingAnswer(true);
     setErrorMsg(null);
@@ -240,12 +243,19 @@ export default function ElandalusiaSimulator() {
       const { data, error } = await supabase.rpc('submit_exam_answer', {
         p_session_id: activeSession.id,
         p_question_id: currentQ.id,
-        p_selected_answer: optionId,
+        p_selected_answer: answerToSubmit,
       });
       if (error) throw error;
 
       const evalResult = data as AnswerEvaluation;
-      setEvaluation(evalResult);
+      const matchedDisplayOpt = currentQ.options.find(
+        (o: any) => (o.origin_id || o.id) === evalResult.correct_answer
+      );
+
+      setEvaluation({
+        ...evalResult,
+        correct_answer: matchedDisplayOpt ? matchedDisplayOpt.id : evalResult.correct_answer,
+      });
       setStreak((prev) => (evalResult.is_correct ? prev + 1 : 0));
       setLapHistory((prev) => [
         ...prev,
