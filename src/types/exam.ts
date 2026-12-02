@@ -51,6 +51,19 @@ export interface LeaderboardEntry {
   rank: number;
   user_id: string;
   display_name: string;
-  points: number;
+  /** Columns the lobby has always read from the `global_leaderboard` view. */
+  best_score: number;
+  best_accuracy: number;
+  sessions_completed: number;
+  /** Legacy fields kept for compatibility; not read by the UI. */
+  points?: number;
+  accuracy?: number;
+}
+
+/** One entry per answered question, built client-side from real evaluations. */
+export interface LapRecord {
+  lap: string;
   accuracy: number;
+  score: number;
+  correct: boolean;
 }
