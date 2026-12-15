@@ -3,6 +3,11 @@ import { Label, SectionHead } from '@/components/primitives';
 import { cn, fmtNum, pad2 } from '@/lib/cn';
 import type { LeaderboardEntry } from '@/types/exam';
 
+type ExtendedLeaderboardEntry = LeaderboardEntry & {
+  session_id?: string;
+  mode?: string;
+};
+
 export function Standings({
   entries,
   currentUserId,
@@ -10,6 +15,8 @@ export function Standings({
   entries: LeaderboardEntry[];
   currentUserId: string | null;
 }) {
+  const rows = entries as ExtendedLeaderboardEntry[];
+
   return (
     <section aria-labelledby="standings-title">
       <SectionHead
@@ -19,15 +26,15 @@ export function Standings({
         aside={
           <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fg-2">
             <Trophy className="h-3.5 w-3.5 text-gold" aria-hidden />
-            Top 15
+            Top 15 Runs
           </span>
         }
       />
       <h3 id="standings-title" className="sr-only">
-        World Standings, top 15 drivers
+        World Standings, top 15 runs
       </h3>
 
-      {entries.length === 0 ? (
+      {rows.length === 0 ? (
         <div className="border-x border-b border-line bg-ink-2 px-6 py-14 text-center">
           <Label>Belum ada catatan balapan</Label>
           <p className="mx-auto mt-3 max-w-sm text-sm text-fg-2">
@@ -38,24 +45,26 @@ export function Standings({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[320px] border-collapse text-left">
             <caption className="sr-only">
-              Ranking, driver, best score, best accuracy and completed sessions
+              Ranking, driver, mode, score, and accuracy per session
             </caption>
             <thead>
               <tr className="border-b border-line">
                 <Th className="w-12 pl-3 sm:w-16 sm:pl-4">Pos</Th>
                 <Th>Driver</Th>
-                <Th className="text-right">Best pts</Th>
-                <Th className="w-16 text-right sm:w-24">Acc</Th>
-                <Th className="w-14 pr-3 text-right sm:w-24 sm:pr-4">Races</Th>
+                <Th className="hidden sm:table-cell sm:w-28">Mode</Th>
+                <Th className="text-right">Score</Th>
+                <Th className="w-16 pr-3 text-right sm:w-24 sm:pr-4">Acc</Th>
               </tr>
             </thead>
             <tbody>
-              {entries.map((entry) => {
+              {rows.map((entry, idx) => {
                 const isYou = currentUserId !== null && entry.user_id === currentUserId;
                 const podium = entry.rank === 1;
+                const rowKey = entry.session_id || `${entry.user_id}-${entry.rank}-${idx}`;
+
                 return (
                   <tr
-                    key={entry.user_id}
+                    key={rowKey}
                     className={cn(
                       'group border-b border-line/60 transition-colors hover:bg-ink-2',
                       isYou && 'bg-ink-2'
@@ -92,14 +101,16 @@ export function Standings({
                         )}
                       </div>
                     </td>
-                    <td className="py-3.5 pr-3 text-right font-mono text-sm font-medium tabular-nums text-fg">
-                      {fmtNum(entry.best_score)}
+                    <td className="hidden py-3.5 sm:table-cell">
+                      <span className="border border-line px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-fg-2">
+                        {entry.mode || 'RACE'}
+                      </span>
                     </td>
-                    <td className="py-3.5 text-right font-mono text-sm tabular-nums text-fg-2">
-                      {fmtNum(entry.best_accuracy)}%
+                    <td className="py-3.5 pr-3 text-right font-mono text-sm font-medium tabular-nums text-fg">
+                      {fmtNum(entry.best_score)} <span className="text-[11px] text-fg-2">PTS</span>
                     </td>
                     <td className="py-3.5 pr-3 text-right font-mono text-sm tabular-nums text-fg-2 sm:pr-4">
-                      {entry.sessions_completed}
+                      {fmtNum(entry.best_accuracy)}%
                     </td>
                   </tr>
                 );

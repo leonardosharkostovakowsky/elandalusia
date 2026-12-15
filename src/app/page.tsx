@@ -6,7 +6,6 @@ import { errorMessage } from '@/lib/cn';
 import { Paddock } from '@/components/Paddock';
 import { Cockpit } from '@/components/Cockpit';
 import { Results } from '@/components/Results';
-import { Wordmark } from '@/components/primitives';
 import {
   ExamMode,
   PublicQuestion,
@@ -24,6 +23,7 @@ export default function ElandalusiaSimulator() {
     recovery_code: string;
   } | null>(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
+  const [splashDone, setSplashDone] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // State Ujian & Telemetri
@@ -245,70 +245,69 @@ export default function ElandalusiaSimulator() {
     setErrorMsg(null);
   }
 
-  if (loadingAuth) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-ink">
-        <Wordmark sub={false} />
-        <div className="flex gap-2" aria-hidden>
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span
-              key={i}
-              className="h-3 w-3 rounded-full border border-line"
-              style={{ animation: 'light-on 1.5s ease-out both', animationDelay: `${i * 220}ms` }}
-            />
-          ))}
-        </div>
-        <div role="status" className="font-mono text-[11px] uppercase tracking-[0.22em] text-fg-2">
-          Initializing medical telemetry…
-        </div>
-      </div>
-    );
-  }
-
-  if (activeSession && activeSession.status === 'COMPLETED') {
-    return (
-      <Results
-        session={activeSession}
-        driverName={savedProfile?.display_name}
-        lapHistory={lapHistory}
-        onBack={handleBackToPaddock}
-      />
-    );
-  }
-
-  if (activeSession && questions.length > 0) {
-    return (
-      <Cockpit
-        session={activeSession}
-        questions={questions}
-        index={currentIndex}
-        selected={selectedOption}
-        evaluation={evaluation}
-        submitting={submittingAnswer}
-        streak={streak}
-        errorMsg={errorMsg}
-        confirmEndOpen={confirmEndOpen}
-        endingEarly={endingEarly}
-        onSelect={handleLockAnswer}
-        onNext={handleNextOrFinish}
-        onRequestEnd={() => setConfirmEndOpen(true)}
-        onCancelEnd={() => setConfirmEndOpen(false)}
-        onConfirmEnd={handleFinishSessionNow}
-      />
-    );
-  }
-
   return (
-    <Paddock
-      userId={userId}
-      driverName={driverName}
-      onDriverNameChange={setDriverName}
-      savedProfile={savedProfile}
-      errorMsg={errorMsg}
-      startingMode={startingMode}
-      leaderboard={leaderboard}
-      onSaveDriver={handleSaveDriver}
-      onStartExam={handleStartExam}
-    />
+    <>
+      {!splashDone && (
+        <div
+          onAnimationEnd={(e) => {
+            if (e.target === e.currentTarget && !loadingAuth) {
+              setSplashDone(true);
+            }
+          }}
+          className="animate-splash-overlay fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-black px-4"
+        >
+          <div className="animate-logo-drift flex flex-col items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logonih.jpeg"
+              alt="ELANDALUSIA Emblem"
+              className="h-44 w-auto object-contain sm:h-56"
+            />
+          </div>
+          <div role="status" className="font-mono text-[11px] uppercase tracking-[0.26em] text-fg-2">
+            Initializing medical telemetry…
+          </div>
+        </div>
+      )}
+
+      {activeSession && activeSession.status === 'COMPLETED' ? (
+        <Results
+          session={activeSession}
+          driverName={savedProfile?.display_name}
+          lapHistory={lapHistory}
+          onBack={handleBackToPaddock}
+        />
+      ) : activeSession && questions.length > 0 ? (
+        <Cockpit
+          session={activeSession}
+          questions={questions}
+          index={currentIndex}
+          selected={selectedOption}
+          evaluation={evaluation}
+          submitting={submittingAnswer}
+          streak={streak}
+          errorMsg={errorMsg}
+          confirmEndOpen={confirmEndOpen}
+          endingEarly={endingEarly}
+          onSelect={handleLockAnswer}
+          onNext={handleNextOrFinish}
+          onRequestEnd={() => setConfirmEndOpen(true)}
+          onCancelEnd={() => setConfirmEndOpen(false)}
+          onConfirmEnd={handleFinishSessionNow}
+        />
+      ) : (
+        <Paddock
+          userId={userId}
+          driverName={driverName}
+          onDriverNameChange={setDriverName}
+          savedProfile={savedProfile}
+          errorMsg={errorMsg}
+          startingMode={startingMode}
+          leaderboard={leaderboard}
+          onSaveDriver={handleSaveDriver}
+          onStartExam={handleStartExam}
+        />
+      )}
+    </>
   );
 }

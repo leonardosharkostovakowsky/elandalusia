@@ -2,11 +2,30 @@
 
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, Loader2, Radio, XCircle } from 'lucide-react';
-import { Corners, Label, SectionHead, StartLights, Wordmark } from '@/components/primitives';
+import { Corners, Label, SectionHead, StartLights } from '@/components/primitives';
 import { Standings } from '@/components/Standings';
 import { cn, pad2 } from '@/lib/cn';
-import { ARCHIVE_SIZE, EXAM_MODES } from '@/lib/modes';
+import { EXAM_MODES } from '@/lib/modes';
 import type { ExamMode, LeaderboardEntry } from '@/types/exam';
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 interface PaddockProps {
   userId: string | null;
@@ -20,7 +39,43 @@ interface PaddockProps {
   onStartExam: (mode: ExamMode) => void;
 }
 
-const MAX_LAPS = 100;
+const MAX_LAPS = 73;
+const CURRENT_ARCHIVE_SIZE = 73;
+
+const FOUNDERS = [
+  {
+    title: 'Lord Yang Mulia Maharaja',
+    name: 'ILHAM RAMADHAN',
+    uppercase: true,
+    role: 'Founder • Lead Architect',
+    image: '/images/Ilham_Ferrari.jpeg',
+    instagram: 'https://instagram.com/iaamramadhan',
+    handle: '@iaamramadhan',
+  },
+  {
+    title: 'King',
+    name: 'EL FAROUQ',
+    uppercase: true,
+    role: 'Founder • Operations',
+    image: '/images/Farouq_Ferrari.jpeg',
+    instagram: 'https://instagram.com/elvarouq',
+    handle: '@elvarouq',
+  },
+  {
+    title: 'Sigma',
+    name: 'NASYWAN AJMALY',
+    uppercase: true,
+    role: 'Founder • Technical Dev',
+    image: '/images/Nasywan_Ferrari.jpeg',
+  },
+  {
+    title: 'Queen',
+    name: 'Byo Bianca',
+    uppercase: false,
+    role: 'Founder • Creative Director',
+    image: '/images/Byori_Ferrari.jpeg',
+  },
+];
 
 export function Paddock({
   userId,
@@ -43,7 +98,7 @@ export function Paddock({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      /* clipboard unavailable: the code stays visible for manual copy */
+      /* clipboard unavailable */
     }
   }
 
@@ -56,16 +111,42 @@ export function Paddock({
         <span className="flex-1 bg-line/60" />
       </div>
 
-      <header className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 md:px-8">
-          <Wordmark />
-          <div className="flex items-center gap-5">
-            <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fg-2 sm:flex">
+      {/* Ferrari-style Top Navigation Bar with Centered Emblem */}
+      <header className="sticky top-0 z-30 border-b border-line bg-black/95 backdrop-blur-sm">
+        <div className="mx-auto grid max-w-7xl grid-cols-3 items-center px-4 py-2.5 md:px-8">
+          {/* Left: Brand Title */}
+          <div className="flex items-center gap-3">
+            <span className="h-4 w-[2px] bg-racing" aria-hidden />
+            <div>
+              <span className="block font-display text-sm font-bold tracking-[0.18em] text-fg sm:text-base">
+                ELANDALUSIA
+              </span>
+              <span className="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-fg-2 sm:block">
+                Scuderia Medica
+              </span>
+            </div>
+          </div>
+
+          {/* Center: Asclepius Logo */}
+          <div className="flex justify-center">
+            <div className="flex items-center justify-center overflow-hidden rounded-sm px-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logonih.jpeg"
+                alt="ELANDALUSIA Logo"
+                className="h-11 w-auto object-contain sm:h-12"
+              />
+            </div>
+          </div>
+
+          {/* Right: Telemetry & Archive Badge */}
+          <div className="flex items-center justify-end gap-4">
+            <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-fg-2 md:flex">
               <Radio className="animate-blink h-3.5 w-3.5 text-racing-bright" aria-hidden />
               Live telemetry
             </span>
-            <span className="border border-line px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold sm:text-[11px]">
-              Soal FBS 2 &amp; HIS 2025
+            <span className="border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-gold sm:px-2.5 sm:py-1.5 sm:text-[11px]">
+              FBS 2 • 2026
             </span>
           </div>
         </div>
@@ -78,7 +159,7 @@ export function Paddock({
           <div className="lg:col-span-8">
             <div className="flex items-center gap-3">
               <span aria-hidden className="h-px w-10 bg-racing" />
-              <Label>Semester 1 • Blok Fundamental Biomedical Sciences 2 &amp; HIS</Label>
+              <Label>Semester 1 • Blok Fundamental Biomedical Sciences 2</Label>
             </div>
             <h1 className="mt-7 font-display text-[2.5rem] font-semibold uppercase leading-[0.98] tracking-tight text-fg sm:text-6xl lg:text-[4.75rem]">
               Uji presisi klinis
@@ -88,10 +169,10 @@ export function Paddock({
               </span>
             </h1>
             <p className="mt-7 max-w-xl font-dense text-[15px] leading-relaxed text-fg-2 md:text-base">
-              Latihan soal berbasis arsip resmi{' '}
-              <span className="text-fg">SOAL FBS 2 &amp; HIS Tahun 2025 ({ARCHIVE_SIZE} Soal)</span>{' '}
-              dengan evaluasi kunci jawaban instan, pembahasan pit-wall, dan peringkat global
-              mahasiswa.
+              Latihan soal berbasis arsip{' '}
+              <span className="text-fg">Rekap SOAL FBS 2 Tahun 2026 ({CURRENT_ARCHIVE_SIZE} Soal)</span>{' '}
+              dengan opsi acak otomatis, evaluasi kunci jawaban instan, pembahasan pit-wall, dan
+              peringkat balapan mahasiswa.
             </p>
           </div>
 
@@ -116,7 +197,9 @@ export function Paddock({
                   <dt>
                     <Label>Archive</Label>
                   </dt>
-                  <dd className="mt-2 font-mono text-lg tabular-nums text-fg">{ARCHIVE_SIZE}</dd>
+                  <dd className="mt-2 font-mono text-lg tabular-nums text-fg">
+                    {CURRENT_ARCHIVE_SIZE}
+                  </dd>
                 </div>
                 <div>
                   <dt>
@@ -248,14 +331,21 @@ export function Paddock({
             <ul className="mt-2 divide-y divide-line border-b border-line">
               {EXAM_MODES.map((m, i) => {
                 const loading = startingMode === m.id;
-                const widthPct = m.laps === null ? 100 : Math.round((m.laps / MAX_LAPS) * 100);
+                const displayLaps =
+                  m.laps === null ? CURRENT_ARCHIVE_SIZE : Math.min(m.laps, CURRENT_ARCHIVE_SIZE);
+                const widthPct = Math.round((displayLaps / MAX_LAPS) * 100);
+                const countText =
+                  m.laps === null
+                    ? `${CURRENT_ARCHIVE_SIZE} Laps`
+                    : `${displayLaps} Laps`;
+
                 return (
                   <li key={m.id}>
                     <button
                       type="button"
                       disabled={startingMode !== null}
                       onClick={() => onStartExam(m.id)}
-                      aria-label={`${m.title}, ${m.countLabel}. Mulai sesi`}
+                      aria-label={`${m.title}, ${countText}. Mulai sesi`}
                       className="group relative grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 px-2 py-5 text-left transition-colors hover:bg-ink-2 disabled:cursor-wait disabled:opacity-60 sm:gap-x-6 sm:px-4 sm:py-6"
                     >
                       <span
@@ -288,7 +378,7 @@ export function Paddock({
 
                       <span className="flex flex-col items-end gap-2 text-right">
                         <span className="font-mono text-base font-medium tabular-nums text-fg sm:text-lg">
-                          {m.countLabel}
+                          {countText}
                         </span>
                         <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-2 transition-colors group-hover:text-gold">
                           {loading ? (
@@ -320,15 +410,182 @@ export function Paddock({
           </section>
         </div>
 
+        {/* 03 — World Standings (Per Session Run) */}
         <div className="mt-16 md:mt-20">
           <Standings entries={leaderboard} currentUserId={userId} />
         </div>
+
+        {/* 04 — FOUNDERS (Scuderia Ferrari 2x2 Driver Grid with Slow Hover Zoom) */}
+        <section aria-labelledby="founders-title" className="mt-20 md:mt-24">
+          <SectionHead
+            index="04"
+            label="Scuderia Lineup"
+            title="Founders"
+            aside={
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-fg-2">
+                Founding Team
+              </span>
+            }
+          />
+          <h3 id="founders-title" className="sr-only">
+            Founders
+          </h3>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {FOUNDERS.map((founder) => (
+              <article
+                key={founder.name}
+                className="group relative aspect-[4/4.2] overflow-hidden border border-line bg-[#180507] sm:aspect-[4/4.4]"
+              >
+                {/* Slow subtle zoom-in on hover */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={founder.image}
+                  alt={founder.name}
+                  className="h-full w-full object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+                />
+
+                {/* Ferrari crimson & dark vignette overlay for crisp text readability */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#2b0508]/60 via-transparent to-transparent"
+                />
+
+                {/* Text Overlay */}
+                <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-5 sm:p-7">
+                  <p className="font-sans text-xs font-semibold tracking-wide text-fg/95 drop-shadow sm:text-sm">
+                    {founder.title}
+                  </p>
+                  <h4
+                    className={cn(
+                      'mt-1 font-display text-2xl font-bold leading-none tracking-tight text-white drop-shadow sm:text-3xl lg:text-[2rem]',
+                      founder.uppercase && 'uppercase'
+                    )}
+                  >
+                    {founder.name}
+                  </h4>
+                  <div className="mt-3 flex items-center gap-3">
+                    <span className="border border-white/25 bg-black/45 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-2 backdrop-blur-xs">
+                      {founder.role}
+                    </span>
+                    {founder.instagram && (
+                      <a
+                        href={founder.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-gold transition-colors hover:text-white"
+                      >
+                        {founder.handle} <ArrowUpRight className="h-3 w-3" aria-hidden />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 md:px-8">
-          <Label>ELANDALUSIA • Medical Examination Telemetry</Label>
-          <Label>Archive SOAL FBS 2 &amp; HIS 2025</Label>
+      {/* EDITORIAL FOOTER (Heritage Twin style adapted for ELANDALUSIA) */}
+      <footer className="relative overflow-hidden border-t border-line bg-black">
+        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
+        <div className="relative mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
+          <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+            {/* Left column: Emblem, Description, Creator & Instagram */}
+            <div className="max-w-lg">
+              <div className="flex items-center gap-3.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/logonih.jpeg"
+                  alt="ELANDALUSIA Emblem"
+                  className="h-12 w-auto object-contain"
+                />
+                <div>
+                  <span className="block font-display text-lg font-bold tracking-[0.12em] text-fg">
+                    ELANDALUSIA
+                  </span>
+                  <span className="font-mono text-[11px] text-fg-2">v2.1.1</span>
+                </div>
+              </div>
+
+              <p className="mt-5 font-dense text-sm leading-relaxed text-fg-2">
+                ELANDALUSIA menghadirkan platform simulasi ujian medis interaktif dengan telemetri
+                performa secara real-time untuk membantu mahasiswa kedokteran menguji ketepatan
+                analisis klinis secara cepat dan terukur.
+              </p>
+
+              <div className="mt-6">
+                <p className="font-sans text-xs font-semibold text-fg">
+                  Dikembangkan oleh Muhammad Ilham Ramadhan
+                </p>
+                <a
+                  href="https://instagram.com/iaamramadhan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-2 rounded-full bg-racing px-5 py-2.5 font-sans text-xs font-semibold text-white transition-colors hover:bg-racing-bright"
+                >
+                  <InstagramIcon className="h-4 w-4" aria-hidden />
+                  <span>@iaamramadhan</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right column: Navigation & Social */}
+            <div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-fg">
+                  Tentang ELANDALUSIA
+                </p>
+                <ul className="mt-3.5 space-y-2.5 font-dense text-sm text-fg-2">
+                  <li>
+                    <a href="#driver-title" className="transition-colors hover:text-fg">
+                      Registrasi Pembalap
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#modes-title" className="transition-colors hover:text-fg">
+                      Format Simulasi
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#standings-title" className="transition-colors hover:text-fg">
+                      World Standings
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#founders-title" className="transition-colors hover:text-fg">
+                      Founders
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-fg">
+                  Terhubung Dengan Kami!
+                </p>
+                <div className="mt-3.5 flex items-center gap-3">
+                  <a
+                    href="https://instagram.com/iaamramadhan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram Muhammad Ilham Ramadhan"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-fg text-ink transition-transform hover:scale-105 hover:bg-gold"
+                  >
+                    <InstagramIcon className="h-5 w-5" aria-hidden />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 border-t border-line/70 pt-6 text-center font-dense text-xs text-fg-2">
+            © 2026 ELANDALUSIA • Muhammad Ilham Ramadhan. Hak cipta dilindungi.
+          </div>
         </div>
       </footer>
     </main>
