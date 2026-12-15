@@ -24,6 +24,8 @@ export default function ElandalusiaSimulator() {
   } | null>(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
   const [splashDone, setSplashDone] = useState(false);
+  const [splashDone, setSplashDone] = useState(false);
+  const [splashKey, setSplashKey] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // State Ujian & Telemetri
@@ -105,7 +107,8 @@ export default function ElandalusiaSimulator() {
     }
     setErrorMsg(null);
     setStartingMode(mode);
-    setSplashDone(false); // <-- Tambahkan baris ini agar loading logo muncul saat masuk laman soal
+    setSplashKey((prev) => prev + 1); // Memaksa animasi CSS diputar ulang dari awal (0%)
+    setSplashDone(false);
     setConfirmEndOpen(false);
 
     try {
@@ -250,6 +253,7 @@ export default function ElandalusiaSimulator() {
     <>
       {!splashDone && (
         <div
+          key={splashKey}
           onAnimationEnd={(e) => {
             if (e.target === e.currentTarget && !loadingAuth && startingMode === null) {
               setSplashDone(true);
