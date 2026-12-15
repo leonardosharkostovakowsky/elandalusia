@@ -49,7 +49,7 @@ const TOP_FOUNDERS = [
     uppercase: true,
     role: 'Founder • Lead Architect',
     image: '/images/Ilham_Ferrari.jpeg',
-    objectPosition: 'center top',
+    imgClass: 'object-top group-hover:scale-[1.045]',
     instagram: 'https://instagram.com/iaamramadhan',
     handle: '@iaamramadhan',
   },
@@ -59,7 +59,7 @@ const TOP_FOUNDERS = [
     uppercase: true,
     role: 'Founder • Operations',
     image: '/images/Farouq_Ferrari.jpeg',
-    objectPosition: 'center 25%', // Ubah persentase ini (misal 'center 30%' atau 'center 35%') jika ingin lebih turun
+    imgClass: 'object-top translate-y-6 scale-[1.06] group-hover:scale-[1.105]',
     instagram: 'https://instagram.com/elvarouq',
     handle: '@elvarouq',
   },
@@ -69,7 +69,7 @@ const TOP_FOUNDERS = [
     uppercase: true,
     role: 'Founder • Technical Dev',
     image: '/images/Nasywan_Ferrari.jpeg',
-    objectPosition: 'center top',
+    imgClass: 'object-top group-hover:scale-[1.045]',
     instagram: 'https://www.instagram.com/nasywan_haratnanbungas/',
     handle: '@nasywan_haratnanbungas',
   },
@@ -439,8 +439,10 @@ export function Paddock({
                 <img
                   src={founder.image}
                   alt={founder.name}
-                  style={{ objectPosition: founder.objectPosition }}
-                  className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+                  className={cn(
+                    'h-full w-full object-cover transition-transform duration-[1400ms] ease-out',
+                    founder.imgClass
+                  )}
                 />
                 <div
                   aria-hidden
@@ -482,6 +484,7 @@ export function Paddock({
             ))}
           </div>
         </section>
+      </div>
 
       {/* EDITORIAL FOOTER (Heritage Twin style adapted for ELANDALUSIA) */}
       <footer className="relative overflow-hidden border-t border-line bg-black">
