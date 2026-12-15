@@ -42,31 +42,36 @@ interface PaddockProps {
 const MAX_LAPS = 73;
 const CURRENT_ARCHIVE_SIZE = 73;
 
-const FOUNDERS = [
+const TOP_FOUNDERS = [
   {
-    title: 'Lord Yang Mulia Maharaja',
+    title: 'Lord Yang Mulia Maharaja Paduka',
     name: 'ILHAM RAMADHAN',
     uppercase: true,
     role: 'Founder • Lead Architect',
     image: '/images/Ilham_Ferrari.jpeg',
+    objectPosition: 'center top',
     instagram: 'https://instagram.com/iaamramadhan',
     handle: '@iaamramadhan',
   },
   {
-    title: 'King',
+    title: 'King il Predestinato',
     name: 'EL FAROUQ',
     uppercase: true,
     role: 'Founder • Operations',
     image: '/images/Farouq_Ferrari.jpeg',
+    objectPosition: 'center 25%', // Ubah persentase ini (misal 'center 30%' atau 'center 35%') jika ingin lebih turun
     instagram: 'https://instagram.com/elvarouq',
     handle: '@elvarouq',
   },
   {
-    title: 'Sigma',
+    title: 'Supreme Emperor',
     name: 'NASYWAN AJMALY',
     uppercase: true,
     role: 'Founder • Technical Dev',
     image: '/images/Nasywan_Ferrari.jpeg',
+    objectPosition: 'center top',
+    instagram: 'https://www.instagram.com/nasywan_haratnanbungas/',
+    handle: '@nasywan_haratnanbungas',
   },
 ];
 
@@ -408,7 +413,7 @@ export function Paddock({
           <Standings entries={leaderboard} currentUserId={userId} />
         </div>
 
-        {/* 04 — FOUNDERS (Scuderia Ferrari 2x2 Driver Grid with Slow Hover Zoom) */}
+        {/* 04 — FOUNDERS (3-Column Horizontal Lineup) */}
         <section aria-labelledby="founders-title" className="mt-20 md:mt-24">
           <SectionHead
             index="04"
@@ -425,20 +430,18 @@ export function Paddock({
           </h3>
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {FOUNDERS.map((founder) => (
+            {TOP_FOUNDERS.map((founder) => (
               <article
                 key={founder.name}
                 className="group relative aspect-[3/4] overflow-hidden border border-line bg-[#180507]"
               >
-                {/* Slow subtle zoom-in on hover */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={founder.image}
                   alt={founder.name}
-                  className="h-full w-full object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
+                  style={{ objectPosition: founder.objectPosition }}
+                  className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]"
                 />
-
-                {/* Ferrari crimson & dark vignette overlay for crisp text readability */}
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"
@@ -447,21 +450,19 @@ export function Paddock({
                   aria-hidden
                   className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#2b0508]/60 via-transparent to-transparent"
                 />
-
-                {/* Text Overlay */}
-                <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-5 sm:p-7">
+                <div className="absolute inset-x-0 bottom-0 flex flex-col justify-end p-5 sm:p-6">
                   <p className="font-sans text-xs font-semibold tracking-wide text-fg/95 drop-shadow sm:text-sm">
                     {founder.title}
                   </p>
                   <h4
                     className={cn(
-                      'mt-1 font-display text-2xl font-bold leading-none tracking-tight text-white drop-shadow sm:text-3xl lg:text-[2rem]',
+                      'mt-1 font-display text-2xl font-bold leading-none tracking-tight text-white drop-shadow sm:text-[1.75rem]',
                       founder.uppercase && 'uppercase'
                     )}
                   >
                     {founder.name}
                   </h4>
-                  <div className="mt-3 flex items-center gap-3">
+                  <div className="mt-3 flex flex-wrap items-center gap-2.5">
                     <span className="border border-white/25 bg-black/45 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-2 backdrop-blur-xs">
                       {founder.role}
                     </span>
@@ -481,7 +482,6 @@ export function Paddock({
             ))}
           </div>
         </section>
-      </div>
 
       {/* EDITORIAL FOOTER (Heritage Twin style adapted for ELANDALUSIA) */}
       <footer className="relative overflow-hidden border-t border-line bg-black">

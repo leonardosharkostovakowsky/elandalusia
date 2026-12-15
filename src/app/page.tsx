@@ -105,6 +105,7 @@ export default function ElandalusiaSimulator() {
     }
     setErrorMsg(null);
     setStartingMode(mode);
+    setSplashDone(false); // <-- Tambahkan baris ini agar loading logo muncul saat masuk laman soal
     setConfirmEndOpen(false);
 
     try {
@@ -250,7 +251,7 @@ export default function ElandalusiaSimulator() {
       {!splashDone && (
         <div
           onAnimationEnd={(e) => {
-            if (e.target === e.currentTarget && !loadingAuth) {
+            if (e.target === e.currentTarget && !loadingAuth && startingMode === null) {
               setSplashDone(true);
             }
           }}
@@ -265,11 +266,11 @@ export default function ElandalusiaSimulator() {
             />
           </div>
           <div role="status" className="font-mono text-[11px] uppercase tracking-[0.26em] text-fg-2">
-            Initializing medical telemetry…
+            {startingMode ? 'Preparing starting grid…' : 'Initializing medical telemetry…'}
           </div>
         </div>
       )}
-
+      
       {activeSession && activeSession.status === 'COMPLETED' ? (
         <Results
           session={activeSession}
