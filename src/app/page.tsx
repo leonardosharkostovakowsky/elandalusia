@@ -24,7 +24,6 @@ export default function ElandalusiaSimulator() {
   } | null>(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
   const [splashDone, setSplashDone] = useState(false);
-  const [splashDone, setSplashDone] = useState(false);
   const [splashKey, setSplashKey] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
