@@ -68,13 +68,6 @@ const FOUNDERS = [
     role: 'Founder • Technical Dev',
     image: '/images/Nasywan_Ferrari.jpeg',
   },
-  {
-    title: 'Queen',
-    name: 'Byo Bianca',
-    uppercase: false,
-    role: 'Founder • Creative Director',
-    image: '/images/Byori_Ferrari.jpeg',
-  },
 ];
 
 export function Paddock({
@@ -431,11 +424,11 @@ export function Paddock({
             Founders
           </h3>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {FOUNDERS.map((founder) => (
               <article
                 key={founder.name}
-                className="group relative aspect-[4/4.2] overflow-hidden border border-line bg-[#180507] sm:aspect-[4/4.4]"
+                className="group relative aspect-[3/4] overflow-hidden border border-line bg-[#180507]"
               >
                 {/* Slow subtle zoom-in on hover */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
